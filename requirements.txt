@@ -1,6 +1,12 @@
+# Core & lightweight contextual reward approach (scikit-learn Random Forest)
 numpy>=1.23
 pandas>=1.5
 scikit-learn>=1.2
 matplotlib>=3.7
 
+# Full DRL-Adapt MDP architecture (PyTorch D3QN + NetworkX)
+torch>=2.0
+networkx>=3.0
+
+# Testing
 pytest>=7.0

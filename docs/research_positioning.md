@@ -2,32 +2,18 @@
 
 ## Relationship to the research field
 
-This project is positioned at the intersection of adaptive routing, reinforcement-learning-inspired decision systems, and large-scale network reliability. It reflects a research direction focused on using intelligent decision-making methods to improve routing convergence under changing network conditions.
+This project sits at the intersection of control-plane routing optimization, deep reinforcement learning, and large-scale network reliability. Rather than treating routing protocols as static black boxes and only optimizing data-plane traffic engineering, **DRL-Adapt** targets **control-plane convergence dynamics** (failure detection timers, update propagation, and route stabilization).
 
-The topic aligns with work on deep reinforcement learning for adaptive routing convergence because the prototype formalizes routing response selection as a state-action-reward problem. Instead of building a broad network-management platform, it focuses on one measurable technical question: whether event-context features can guide better routing response choices after disruptions.
+## Dual-track implementation contribution
 
-## Practical relevance
+To support both faithful algorithmic reproduction and fast educational benchmarking, this repository maintains two complementary tracks:
 
-Reliable routing convergence is important for cloud computing, digital government services, emergency communication, healthcare systems, transportation platforms, and financial infrastructure. These systems depend on network continuity and rapid recovery after link failures, congestion, or topology changes.
+1. **Sequential Deep RL Track (`src/drl_adapt/`)**:
+   - Formulates runtime protocol parameter tuning as a sequential MDP.
+   - Implements 1D-CNN event-stream encoding, `NetworkX` topological vulnerability extraction, momentum-aware protocol features, safety-constrained timer/weight actions, and a **Dueling Double DQN (`D3QN`)** with prioritized experience replay.
+2. **Lightweight Contextual Bandit Track (`src/*.py`)**:
+   - Provides a fast, interpretable `scikit-learn` Random Forest counterfactual reward policy with automated baseline/oracle comparison tables and plots.
 
-A practical adaptive routing method could help reduce outage impact, packet-loss risk, and service instability. Even a small improvement in convergence behavior can matter when digital services operate at national scale.
+## Practical relevance & scope control
 
-## Technical implementation contribution
-
-The repository demonstrates the ability to translate a research concept into a reproducible technical implementation. It includes:
-
-- a synthetic but interpretable network-event generator,
-- a transparent baseline policy,
-- a lightweight adaptive reward policy,
-- evaluation metrics tied to network reliability,
-- visual outputs for policy comparison,
-- documentation explaining assumptions and limitations,
-- tests that verify the main components.
-
-## Real-world impact pathway
-
-The prototype can serve as a foundation for future work using public topology datasets, network emulation, streaming telemetry, or operational routing traces. It offers a structured path from research hypothesis to implementation, evaluation, and eventual validation in more realistic environments.
-
-## Scope control
-
-The project intentionally avoids exaggerated claims. It does not state that the model has been deployed, adopted, or validated in production. Its value is in showing a rigorous, focused, and reproducible implementation of an adaptive routing-convergence research idea.
+Reliable routing convergence is critical for cloud interconnects, digital public infrastructure, financial systems, and emergency communications. While the architecture incorporates operational safety guards (timer bounds, `dead >= 3 * hello`, cooldown intervals), all experiments in this repository are simulation-based and intended for reproducible research rather than direct deployment on production routers.
